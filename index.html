@@ -18,7 +18,7 @@ input[type=file]{display:none}.hint{font-size:13px;color:var(--muted);margin:10p
 </style></head><body>
 <header><div><h1>🎉 Picture Bingo</h1><div class="sub">Picture Bingo</div></div><div class="stats"><span id="count">0 picked</span><small id="remaining">0 remaining</small></div></header>
 <main>
-<section id="setupScreen" class="screen active"><div class="panel"><div class="eyebrow">Setup</div><div class="hero-title">Ready to play?</div><p class="lead">Add the pictures for your game, then start.</p><div class="setup-actions"><label class="uploadlabel" for="files">＋ Upload Images</label><input id="files" type="file" accept="image/*" multiple><button class="primary" id="start" disabled>Start Game →</button><span class="setup-count" id="setupCount">0 pictures loaded</span></div><p class="hint">Click a picture to rename it. Use × to remove it.</p><div id="setupEmpty" class="empty"><div class="emoji">🖼️</div><h2>Your bingo board is waiting!</h2><p>Choose your pictures to get started.</p></div><div id="setupGrid" class="setup-grid"></div><div class="setup-actions" style="margin-bottom:0"><button class="quiet" id="resetSetup">↻ Reset Picks</button><button class="danger" id="clear">Clear All Pictures</button></div><div class="library"><div class="eyebrow">Saved Bingo Sets</div><p class="hint">Save your picture collections here and bring them back whenever you need them.</p><div class="library-row"><input id="setName" type="text" maxlength="70" placeholder="Name this Bingo set" aria-label="Bingo set name"><button class="primary" id="saveSet">Save as New Set</button></div><div class="library-row"><select id="savedSets" aria-label="Saved Bingo sets"><option value="">No saved sets yet</option></select><button class="secondary" id="loadSet" disabled>Load Set</button></div><div class="library-row"><button class="secondary" id="updateSet" disabled>Update Selected Set</button><button class="secondary" id="renameSet" disabled>Rename</button><button class="danger" id="deleteSet" disabled>Delete</button></div><p class="hint" id="libraryStatus" aria-live="polite">Saved sets stay in this browser on this device.</p></div></div></section>
+<section id="setupScreen" class="screen active"><div class="panel"><div class="eyebrow">Setup</div><div class="hero-title">Ready to play?</div><p class="lead">Add the pictures for your game, then start.</p><div class="setup-actions"><label class="uploadlabel" for="files">＋ Upload Images</label><input id="files" type="file" accept="image/*" multiple><button class="primary" id="start" disabled>Start Game →</button><span class="setup-count" id="setupCount">0 pictures loaded</span></div><p class="hint">Click a picture to rename it. Use × to remove it.</p><div id="setupEmpty" class="empty"><div class="emoji">🖼️</div><h2>Your bingo board is waiting!</h2><p>Choose your pictures to get started.</p></div><div id="setupGrid" class="setup-grid"></div><div class="setup-actions" style="margin-bottom:0"><button class="quiet" id="resetSetup">↻ Reset Picks</button><button class="danger" id="clear">Clear All Pictures</button></div><div class="library"><div class="eyebrow">Saved Bingo Sets</div><p class="hint">Save your picture collections here and bring them back whenever you need them.</p><div class="library-row"><input id="setName" type="text" maxlength="70" placeholder="Name this Bingo set" aria-label="Bingo set name"><button class="primary" id="saveSet">Save as New Set</button></div><div class="library-row"><select id="savedSets" aria-label="Saved Bingo sets"><option value="">No saved sets yet</option></select><button class="secondary" id="loadSet" disabled>Load Set</button></div><div class="library-row"><button class="secondary" id="updateSet" disabled>Update Selected Set</button><button class="secondary" id="renameSet" disabled>Rename</button><button class="danger" id="deleteSet" disabled>Delete</button></div><p class="hint" id="libraryStatus" aria-live="polite">Saved sets stay in this browser on this device.</p></div><div class="library"><div class="eyebrow">Bingo Library</div><p class="hint">Browse shared picture sets maintained in the GitHub library.</p><div class="library-row"><select id="sharedSets" aria-label="Shared Bingo library"><option value="">Loading library...</option></select><button class="primary" id="loadSharedSet" disabled>Load Library Set</button></div><p class="hint" id="sharedLibraryStatus" aria-live="polite">Connecting to the shared library...</p></div></div></div></section>
 <section id="gameScreen" class="screen"><div class="game-top"><div class="game-heading"><div class="eyebrow">Picture Draw</div><h2>Draw a Picture</h2></div><div class="toolbar"><button class="secondary" id="backSetup">⚙ Setup</button><button class="secondary" id="resetGame">↻ Reset Picks</button><button class="secondary" id="fullscreen" title="Enter full screen">⛶ Full Screen</button><button class="pick" id="pick">🎲 Draw Next Picture</button></div></div><div id="gameEmpty" class="empty" style="display:none"><div class="emoji">🖼️</div><h2>No pictures loaded</h2><p>Go back to setup and add pictures.</p></div><div id="grid" class="grid"></div><div id="status" aria-live="polite">Load pictures to begin.</div></section>
 </main>
 <section id="reveal" role="dialog" aria-modal="true" aria-label="Selected picture"><div class="spotlight"></div><div class="winner-label">✨ Selected! ✨</div><img id="bigimage" alt=""><div id="winner"></div><div class="reveal-sub" id="revealSub">Marked off the board.</div><div class="actions"><button class="secondary" id="back">Back to Selection</button><button class="pick" id="next">Draw Next 🎲</button></div></section>
@@ -39,6 +39,46 @@ async function renameSavedSet(){const selectedId=$("savedSets").value;if(!select
 async function deleteSavedSet(){const selectedId=$("savedSets").value;if(!selectedId)return;const record=await dbRequest("readonly","get",selectedId);if(!record)return;if(!confirm('Delete the saved set "'+record.name+'"? This will not affect the pictures currently loaded on the board.'))return;await dbRequest("readwrite","delete",selectedId);if(currentSetId===selectedId)currentSetId=null;await refreshSavedSets();setLibraryStatus('Deleted "'+record.name+'".')}
 $("saveSet").onclick=()=>saveSet(false);$("updateSet").onclick=()=>saveSet(true);$("loadSet").onclick=loadSet;$("renameSet").onclick=renameSavedSet;$("deleteSet").onclick=deleteSavedSet;$("savedSets").onchange=async()=>{syncLibraryControls();const selected=$("savedSets").value;if(selected){const record=await dbRequest("readonly","get",selected);if(record)$("setName").value=record.name}};
 refreshSavedSets();
+const LIBRARY_INDEX_URL="https://raw.githubusercontent.com/tmyren-BGC/Bingo/main/library/index.json";
+const LIBRARY_BASE_URL="https://raw.githubusercontent.com/tmyren-BGC/Bingo/main/library/";
+let sharedLibrarySets=[];
+async function refreshSharedLibrary(){
+ const select=$("sharedSets"),button=$("loadSharedSet"),status=$("sharedLibraryStatus");
+ try{
+  const response=await fetch(LIBRARY_INDEX_URL,{cache:"no-store"});
+  if(!response.ok)throw new Error("Library index request failed");
+  const data=await response.json();
+  sharedLibrarySets=Array.isArray(data.sets)?data.sets:[];
+  select.innerHTML="";
+  if(!sharedLibrarySets.length){const option=document.createElement("option");option.value="";option.textContent="No shared sets have been added yet";select.appendChild(option);status.textContent="The shared library is ready. Add sets to library/index.json in GitHub to make them appear here."}
+  else{sharedLibrarySets.forEach(set=>{const option=document.createElement("option");option.value=set.id;option.textContent=set.name+" ("+(Array.isArray(set.images)?set.images.length:0)+")";select.appendChild(option)});status.textContent=sharedLibrarySets.length+" shared Bingo set"+(sharedLibrarySets.length===1?" is":"s are")+" available."}
+  button.disabled=!sharedLibrarySets.length;
+ }catch(error){console.error(error);select.innerHTML='<option value="">Library unavailable</option>';button.disabled=true;status.textContent="Could not connect to the shared library. Check your internet connection and try again."}
+}
+async function loadSharedLibrarySet(){
+ const set=sharedLibrarySets.find(entry=>entry.id===$("sharedSets").value);
+ if(!set||!Array.isArray(set.images)||!set.images.length){$("sharedLibraryStatus").textContent="That library set does not contain any pictures yet.";return}
+ const button=$("loadSharedSet"),status=$("sharedLibraryStatus");button.disabled=true;status.textContent='Loading "'+set.name+'"...';
+ const loaded=[];
+ try{
+  for(const image of set.images){
+   if(!image||!image.src)continue;
+   const response=await fetch(new URL(image.src,LIBRARY_BASE_URL).href);
+   if(!response.ok)throw new Error("Could not load "+image.src);
+   const blob=await response.blob();
+   if(!blob.type.startsWith("image/"))throw new Error(image.src+" is not a supported image");
+   loaded.push({id:++id,name:image.name||image.src.split("/").pop(),url:URL.createObjectURL(blob),picked:false});
+  }
+  if(!loaded.length)throw new Error("This set has no valid images");
+  items.forEach(item=>{if(item.url.startsWith("blob:"))URL.revokeObjectURL(item.url)});
+  items=loaded;currentSetId=null;$("setName").value="";
+  closeReveal();renderSetup();renderGame();
+  status.textContent='Loaded "'+set.name+'" with '+items.length+" pictures.";
+ }catch(error){loaded.forEach(item=>URL.revokeObjectURL(item.url));console.error(error);status.textContent="Could not load this set. Check that its image paths are correct in GitHub."}
+ finally{button.disabled=!sharedLibrarySets.length}
+}
+$("loadSharedSet").onclick=loadSharedLibrarySet;
+refreshSharedLibrary();
 function left(){return items.filter(x=>!x.picked)}
 function switchScreen(name){$('setupScreen').classList.toggle('active',name==='setup');$('gameScreen').classList.toggle('active',name==='game');if(name==='game')renderGame();}
 function updateStats(){$('count').textContent=items.filter(x=>x.picked).length+' picked';$('remaining').textContent=left().length+' remaining';$('setupCount').textContent=items.length+' picture'+(items.length===1?'':'s')+' loaded';$('start').disabled=!items.length;}
@@ -77,7 +117,7 @@ function pick(){
     $("bigimage").src=choice.url;$("bigimage").alt=choice.name;$("winner").textContent=choice.name;$("revealSub").textContent="Marked off the board.";
     reveal.querySelectorAll(".confetti").forEach(c=>c.remove());reveal.classList.remove("show","busy");reveal.style.display="flex";reveal.classList.add("show");
     requestAnimationFrame(()=>reveal.classList.add("busy"));winnerSound();confetti();busy=false;renderGame();$("back").focus();
-   },1000);
+   },250);
   }
  }
  step();
