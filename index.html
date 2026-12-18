@@ -20,7 +20,7 @@ input[type=file]{display:none}.hint{font-size:13px;color:var(--muted);margin:10p
 <header><div><h1>🎉 Picture Bingo</h1></div><div class="header-actions"><button class="library-toggle" id="openLibrary">▤ Bingo Library</button><div class="stats"><span id="count">0 picked</span><small id="remaining">0 remaining</small></div></div></header>
 <div class="library-drawer" id="libraryDrawer" aria-hidden="true"><aside class="library-panel" role="dialog" aria-modal="true" aria-label="Bingo Library"><div class="library-panel-head"><h2>▤ Bingo Library</h2><span class="library-count" id="librarySetCount">0 sets</span><button class="quiet" id="closeLibrary" aria-label="Close library">✕</button></div><div class="library-row"><select id="sharedSets" aria-label="Shared Bingo library"><option value="">Loading library...</option></select></div><div class="library-row"><button class="primary" id="loadSharedSet" disabled>Load Library Set</button></div><p class="hint" id="sharedLibraryStatus" aria-live="polite">Connecting to the shared library...</p></aside></div>
 <main>
-<section id="setupScreen" class="screen active"><div class="panel"><div class="hero-title">Ready to play?</div><p class="lead">Upload pictures or choose a set from the Bingo Library.</p><div class="setup-actions"><label class="uploadlabel" id="uploadLabel" for="files">＋ Upload Images</label><input id="files" type="file" accept="image/*" multiple><button class="primary" id="start" disabled>Start Game</button><span class="setup-count" id="setupCount">0 pictures loaded</span></div><p class="hint">Click a picture to rename it. Use × to remove it.</p><div id="setupEmpty" class="empty"><div class="emoji">🖼️</div><h2>No pictures loaded</h2></div><details class="sound-lab"><summary>Preview sound effects</summary><div class="sound-options"><button class="secondary" data-sound="show">🎤 Game Show</button><button class="secondary" data-sound="arcade">👾 Arcade</button><button class="secondary" data-sound="celebration">🎉 Celebration</button><button class="secondary" data-sound="cartoon">🤪 Silly</button></div></details><div id="setupGrid" class="setup-grid"></div><div class="setup-actions" style="margin-bottom:0"><button class="quiet" id="resetSetup">Reset Picks</button><button class="danger" id="clear">Clear All Pictures</button></div></div></div></section>
+<section id="setupScreen" class="screen active"><div class="panel"><div class="hero-title">Ready to play?</div><p class="lead">Upload pictures or choose a set from the Bingo Library.</p><div class="setup-actions"><label class="uploadlabel" id="uploadLabel" for="files">＋ Upload Images</label><input id="files" type="file" accept="image/*" multiple><button class="primary" id="start" disabled>Start Game</button><span class="setup-count" id="setupCount">0 pictures loaded</span></div><p class="hint">Click a picture to rename it. Use × to remove it.</p><div id="setupEmpty" class="empty"><div class="emoji">🖼️</div><h2>No pictures loaded</h2></div><details class="sound-lab"><summary>Preview sound effects</summary><div class="sound-options"><button class="secondary" data-sound="classic">🏆 Classic Win</button><button class="secondary" data-sound="warm">✨ Warm Chime</button><button class="secondary" data-sound="sparkle">🎉 Sparkle</button><button class="secondary" data-sound="big">📣 Big Victory</button></div></details><div id="setupGrid" class="setup-grid"></div><div class="setup-actions" style="margin-bottom:0"><button class="quiet" id="resetSetup">Reset Picks</button><button class="danger" id="clear">Clear All Pictures</button></div></div></div></section>
 <section id="gameScreen" class="screen"><div class="game-top"><div class="game-heading"><h2>Bingo Board</h2></div><div class="toolbar"><button class="secondary" id="backSetup">⚙ Setup</button><button class="secondary" id="resetGame">Reset Picks</button><button class="secondary" id="fullscreen" title="Enter full screen">⛶ Full Screen</button><button class="pick" id="pick">🎲 Draw Next</button></div></div><div id="gameEmpty" class="empty" style="display:none"><div class="emoji">🖼️</div><h2>No pictures loaded</h2><p>Go back to setup and add pictures.</p></div><div id="grid" class="grid"></div><div id="status" aria-live="polite">Load pictures to begin.</div></section>
 </main>
 <section id="reveal" role="dialog" aria-modal="true" aria-label="Selected picture"><div class="spotlight"></div><div class="winner-label">✨ Selected! ✨</div><img id="bigimage" alt=""><div id="winner"></div><div class="reveal-sub" id="revealSub">Marked off the board.</div><div class="actions"><button class="secondary" id="back">Back to Selection</button><button class="pick" id="next">Draw Next 🎲</button></div></section>
@@ -92,66 +92,70 @@ $('files').onchange=e=>{loadedFromLibrary=false;[...e.target.files].filter(f=>f.
 function getAudio(){try{audioCtx=audioCtx||(window.AudioContext?new AudioContext():null);if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch(e){return null}}
 function tone(freq,duration,type='sine',volume=.04,slide=0,when=0){try{const ctx=getAudio();if(!ctx)return;const now=ctx.currentTime+when,osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,now);if(slide)osc.frequency.exponentialRampToValueAtTime(Math.max(35,freq+slide),now+duration);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume,now+.025);gain.gain.setValueAtTime(volume,Math.max(now+.03,now+duration-.08));gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.03)}catch(e){}}
 function suspenseTick(step,total){const p=step/total;tone(210+p*520,.11,'triangle',.022+p*.018,70+p*130);if(step%4===0)tone(90+p*80,.13,'sine',.045,0,.025)}
-function playFanfareNote(freq,when,duration,volume){try{const ctx=getAudio();if(!ctx)return;const now=ctx.currentTime+when;for(const [wave,level,detune] of [['sawtooth',.62,0],['triangle',.42,4]]){const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();osc.type=wave;osc.frequency.setValueAtTime(freq,now);osc.detune.value=detune;filter.type='lowpass';filter.frequency.setValueAtTime(2400,now);filter.frequency.exponentialRampToValueAtTime(1100,now+duration);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume*level,now+.035);gain.gain.setValueAtTime(volume*level,now+duration*.65);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.03)}}catch(e){}}
-function winnerSound(){
- // A brighter, fuller victory chime with a strong finish.
- try{
-  const ctx=getAudio();if(!ctx)return;
-  const start=ctx.currentTime+.015;
-  function bell(freq,when,duration,volume){
-   const now=start+when;
-   [[1,1],[2,.34],[3,.13]].forEach(([partial,level])=>{
-    const osc=ctx.createOscillator(),gain=ctx.createGain();
-    osc.type="sine";osc.frequency.setValueAtTime(freq*partial,now);
-    gain.gain.setValueAtTime(.0001,now);
-    gain.gain.exponentialRampToValueAtTime(volume*level,now+.012);
-    gain.gain.exponentialRampToValueAtTime(.0001,now+duration*(partial===1?1:.58));
-    osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.025);
-   });
-  }
-  function punch(freq,when,duration,volume){
-   const now=start+when,osc=ctx.createOscillator(),gain=ctx.createGain();
-   osc.type="triangle";osc.frequency.setValueAtTime(freq,now);
-   osc.frequency.exponentialRampToValueAtTime(freq*.58,now+duration);
-   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume,now+.012);
-   gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
-   osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.02);
-  }
-  // A quick ascending flourish, followed by a full major chord.
-  bell(659.25,0,.34,.105);
-  bell(783.99,.14,.38,.105);
-  bell(987.77,.28,.42,.11);
-  punch(130.81,.39,.34,.075);
-  bell(523.25,.43,.9,.12);
-  bell(659.25,.43,.9,.105);
-  bell(783.99,.43,.9,.11);
-  bell(1046.5,.43,1.05,.095);
-  bell(1567.98,.58,.62,.045);
- }catch(e){}
+function playChordVoice(ctx,freq,when,duration,volume,voice='sine',filterHz=3200){
+ const now=ctx.currentTime+when;
+ const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();
+ osc.type=voice;osc.frequency.setValueAtTime(freq,now);
+ filter.type='lowpass';filter.frequency.setValueAtTime(filterHz,now);
+ filter.Q.value=.55;
+ const attack=.045,release=.28;
+ gain.gain.setValueAtTime(.0001,now);
+ gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),now+attack);
+ gain.gain.setValueAtTime(Math.max(.0002,volume),now+Math.max(attack,duration-release));
+ gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+ osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+ osc.start(now);osc.stop(now+duration+.035);
 }
-
+function playBellPartial(ctx,freq,when,duration,volume){
+ const now=ctx.currentTime+when;
+ [[1,1],[2,.19],[3,.055]].forEach(([partial,level])=>{
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type='sine';osc.frequency.setValueAtTime(freq*partial,now);
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume*level),now+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+duration*(partial===1?1:.52));
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start(now);osc.stop(now+duration+.025);
+ });
+}
+function playCelebration(style){
+ const ctx=getAudio();if(!ctx)return;
+ const t=ctx.currentTime+.02;
+ const chord=(notes,at,duration,level,voice='sine')=>{
+  notes.forEach(([freq,weight])=>{
+   playChordVoice(ctx,freq,at,duration,level*weight,voice,voice==='sawtooth'?1700:3600);
+   if(voice==='sine')playBellPartial(ctx,freq,at,duration,level*weight*.24);
+  });
+ };
+ const ping=(freq,at,duration=.28,level=.055)=>playBellPartial(ctx,freq,at,duration,level);
+ if(style==='classic'){
+  // A short, familiar game show rise that lands on a properly voiced C major chord.
+  ping(523.25,0,.26,.055);ping(659.25,.16,.28,.06);ping(783.99,.32,.32,.065);
+  chord([[130.81, .34],[261.63,.75],[329.63,.72],[392,.7],[523.25,.48],[659.25,.22]],.48,1.55,.075,'triangle');
+  chord([[261.63,.35],[329.63,.3],[392,.3],[523.25,.22]],.5,1.45,.035,'sine');
+ }else if(style==='warm'){
+  // A rounded G major harmony with a gentle bell shimmer.
+  chord([[196,.5],[293.66,.75],[392,.8],[493.88,.65],[587.33,.4]],0,1.9,.105,'sine');
+  ping(783.99,.16,.85,.027);ping(587.33,.28,.8,.022);
+ }else if(style==='sparkle'){
+  // A quick C major arpeggio followed by the full chord.
+  [[523.25,0],[659.25,.12],[783.99,.24],[1046.5,.36]].forEach(([f,a])=>ping(f,a,.34,.052));
+  chord([[261.63,.48],[329.63,.72],[392,.72],[523.25,.58],[659.25,.3]],.52,1.55,.082,'sine');
+  ping(1318.51,.62,.85,.025);
+ }else if(style==='big'){
+  // A lower, weightier G major finish with a soft brass-like body.
+  chord([[98,.42],[196,.8],[246.94,.72],[293.66,.76],[392,.68],[493.88,.34]],0,1.85,.085,'sawtooth');
+  chord([[196,.35],[293.66,.4],[392,.4],[587.33,.22]],.04,1.7,.055,'triangle');
+  ping(783.99,.22,.95,.025);
+ }
+}
+function winnerSound(){playCelebration('classic')}
 function previewSound(style){
  const ctx=getAudio();if(!ctx)return;
  const b=document.querySelector('[data-sound="'+style+'"]');
  document.querySelectorAll('[data-sound]').forEach(x=>x.classList.remove('playing'));
- if(b){b.classList.add('playing');setTimeout(()=>b.classList.remove('playing'),2400)}
- const note=(f,t,d=.18,w='sine',v=.07,slide=0)=>tone(f,d,w,v,slide,t);
- if(style==='show'){
-  note(330,0,.16,'triangle',.055,110);note(440,.22,.16,'triangle',.06,140);
-  note(587,.44,.18,'triangle',.065,180);note(784,.68,.2,'triangle',.07,220);
-  note(523,1.02,.9,'sine',.095);note(659,1.02,.9,'sine',.085);note(784,1.02,.9,'sine',.085);note(1047,1.02,.8,'sine',.06);
- }else if(style==='arcade'){
-  [523,659,784,1047,784,1047,1319].forEach((f,i)=>note(f,i*.13,.12,'square',.035));
-  note(262,1.02,.55,'triangle',.09,-90);note(523,1.02,.5,'square',.035);
-  note(659,1.16,.42,'square',.035);note(784,1.3,.65,'square',.035);
- }else if(style==='celebration'){
-  note(659,0,.32,'sine',.095);note(784,.18,.35,'sine',.095);note(988,.36,.45,'sine',.1);
-  note(523,.65,1.05,'sine',.09);note(659,.65,1.05,'sine',.085);note(784,.65,1.05,'sine',.09);note(1047,.65,.95,'sine',.075);
- }else if(style==='cartoon'){
-  note(180,0,.52,'triangle',.11,520);note(700,.55,.12,'sine',.08,-420);
-  note(260,.78,.42,'triangle',.11,-180);note(130,1.22,.2,'square',.055,-65);
-  note(880,1.5,.12,'sine',.065);note(660,1.65,.14,'sine',.065);note(990,1.82,.34,'sine',.075);
- }
+ if(b){b.classList.add('playing');setTimeout(()=>b.classList.remove('playing'),2600)}
+ playCelebration(style);
 }
 document.querySelectorAll('[data-sound]').forEach(button=>button.addEventListener('click',()=>previewSound(button.dataset.sound)));
 
