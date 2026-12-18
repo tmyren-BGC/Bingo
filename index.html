@@ -38,10 +38,10 @@ async function refreshSharedLibrary(){
   const data=await response.json();
   sharedLibrarySets=Array.isArray(data.sets)?data.sets:[];
   select.innerHTML="";
-  const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Choose a set";placeholder.disabled=true;placeholder.selected=true;select.appendChild(placeholder);
   $("librarySetCount").textContent=sharedLibrarySets.length+" set"+(sharedLibrarySets.length===1?"":"s");
   if(!sharedLibrarySets.length){status.textContent="No sets available."}
   else{sharedLibrarySets.forEach(set=>{const option=document.createElement("option");option.value=set.id;option.textContent=set.name+" ("+(Array.isArray(set.images)?set.images.length:0)+")";select.appendChild(option)});status.textContent=""}
+  select.selectedIndex=-1;
   button.disabled=true;
  }catch(error){console.error(error);select.innerHTML='<option value="">Library unavailable</option>';button.disabled=true;$("librarySetCount").textContent="Unavailable";status.textContent="Could not connect to the library."}
 }
