@@ -71,12 +71,12 @@
           "src": "sets/christmas-bingo/Reindeer.png"
         },
         {
-          "name": "Santa's Sack",
-          "src": "sets/christmas-bingo/Santa's Sack.png"
-        },
-        {
           "name": "Santa",
           "src": "sets/christmas-bingo/Santa.png"
+        },
+        {
+          "name": "Santa's Sack",
+          "src": "sets/christmas-bingo/Santa's Sack.png"
         },
         {
           "name": "Sleigh",
@@ -101,6 +101,77 @@
         {
           "name": "Wreath",
           "src": "sets/christmas-bingo/Wreath.png"
+        }
+      ]
+    },
+    {
+      "id": "halloween",
+      "name": "Halloween",
+      "description": "16 pictures.",
+      "images": [
+        {
+          "name": "Bat",
+          "src": "sets/halloween/Bat.png"
+        },
+        {
+          "name": "Black Cat",
+          "src": "sets/halloween/Black Cat.png"
+        },
+        {
+          "name": "Candy",
+          "src": "sets/halloween/Candy.png"
+        },
+        {
+          "name": "Cauldron",
+          "src": "sets/halloween/Cauldron.png"
+        },
+        {
+          "name": "Eye",
+          "src": "sets/halloween/Eye.png"
+        },
+        {
+          "name": "Fangs",
+          "src": "sets/halloween/Fangs.png"
+        },
+        {
+          "name": "Ghost",
+          "src": "sets/halloween/Ghost.png"
+        },
+        {
+          "name": "Haunted House",
+          "src": "sets/halloween/Haunted House.png"
+        },
+        {
+          "name": "Jack O Lantern",
+          "src": "sets/halloween/Jack-O-Lantern.png"
+        },
+        {
+          "name": "Owl",
+          "src": "sets/halloween/Owl.png"
+        },
+        {
+          "name": "Potion",
+          "src": "sets/halloween/Potion.png"
+        },
+        {
+          "name": "Spider Web",
+          "src": "sets/halloween/Spider Web.png"
+        },
+        {
+          "name": "Tombstone",
+          "src": "sets/halloween/Tombstone.png"
+        },
+        {
+          "name": "Witch",
+          "src": "sets/halloween/Witch.png"
+        },
+        {
+          "name": "Witch'S Hat",
+          "src": "sets/halloween/Witch's Hat.png"
+        },
+        {
+          "name": "Zombie",
+          "src": "sets/halloween/Zombie.png"
         }
       ]
     }
