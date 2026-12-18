@@ -7,38 +7,6 @@
       "description": "24 pictures.",
       "images": [
         {
-          "name": "Bells",
-          "src": "sets/christmas/Bells.png"
-        },
-        {
-          "name": "Candy Cane",
-          "src": "sets/christmas/Candy Cane.png"
-        },
-        {
-          "name": "Christmas Lights",
-          "src": "sets/christmas/Christmas Lights.png"
-        },
-        {
-          "name": "Christmas Tree",
-          "src": "sets/christmas/Christmas Tree.png"
-        },
-        {
-          "name": "Elf",
-          "src": "sets/christmas/Elf.png"
-        },
-        {
-          "name": "Fireplace",
-          "src": "sets/christmas/Fireplace.png"
-        },
-        {
-          "name": "Gingerbread House",
-          "src": "sets/christmas/Gingerbread House.png"
-        },
-        {
-          "name": "Gingerbread Man",
-          "src": "sets/christmas/Gingerbread Man.png"
-        },
-        {
           "name": "Hot Chocolate",
           "src": "sets/christmas/Hot Chocolate.png"
         },
