@@ -16,11 +16,11 @@ input[type=file]{display:none}.hint{font-size:13px;color:var(--muted);margin:10p
 #reveal{position:fixed;inset:0;z-index:10;background:radial-gradient(circle at 50% 35%,#1d4168,#050a12 75%);color:white;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:18px;overflow:hidden}#reveal.show{display:flex}.winner-label{font-size:clamp(15px,2vw,23px);font-weight:900;text-transform:uppercase;letter-spacing:4px;color:#cce8ff}#bigimage{display:none;max-width:min(82vw,1000px);max-height:58vh;object-fit:contain;background:linear-gradient(135deg,#263e5b 0%,#172b45 52%,#101b2d 100%);border:3px solid #8ab7e8;border-radius:22px;box-shadow:0 15px 60px #0008}#winner{font-size:clamp(28px,5vw,58px);font-weight:950;margin:15px 0;overflow-wrap:anywhere}.reveal-sub{color:#c1d8f2;margin:-5px 0 18px}.actions{justify-content:center}.actions button{min-width:150px}#reveal.busy #bigimage{display:block;animation:revealIn .6s cubic-bezier(.17,.89,.32,1.3) both}#reveal.busy #winner{animation:titleIn .5s .18s both}#reveal.busy .winner-label{animation:titleIn .4s both}.spotlight{position:absolute;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;background:#ffd34d08;filter:blur(12px);pointer-events:none}.confetti{position:absolute;top:-20px;width:11px;height:18px;animation:fall 2.3s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(760deg);opacity:.15}}@keyframes tilePulse{from{box-shadow:0 0 0 2px #ffd34d44,0 0 12px #ffcf4d66}to{box-shadow:0 0 0 6px #ffd34d66,0 0 30px #ffcf4dcc}}@keyframes revealIn{0%{opacity:0;transform:scale(.12) rotate(-12deg);filter:brightness(2)}55%{opacity:1;transform:scale(1.07) rotate(2deg)}100%{transform:scale(1) rotate(0);filter:brightness(1)}}@keyframes titleIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){header{align-items:flex-start}.stats{text-align:left}.game-top{align-items:flex-start}.toolbar{justify-content:flex-start}.grid{gap:6px;min-height:180px}.tile span{font-size:10px;padding:4px 3px}.panel{margin:1vh auto}.setup-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.actions button{min-width:0;flex:1}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-</style></head><body>
+.sound-lab{margin-top:20px;border-top:1px solid var(--border);padding-top:16px}.sound-lab summary{cursor:pointer;color:#dcecff;font-weight:800;user-select:none}.sound-options{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.sound-options button{font-size:13px;padding:10px 13px}.sound-options button.playing{outline:2px solid var(--gold);outline-offset:2px}</style></head><body>
 <header><div><h1>🎉 Picture Bingo</h1></div><div class="header-actions"><button class="library-toggle" id="openLibrary">▤ Bingo Library</button><div class="stats"><span id="count">0 picked</span><small id="remaining">0 remaining</small></div></div></header>
 <div class="library-drawer" id="libraryDrawer" aria-hidden="true"><aside class="library-panel" role="dialog" aria-modal="true" aria-label="Bingo Library"><div class="library-panel-head"><h2>▤ Bingo Library</h2><span class="library-count" id="librarySetCount">0 sets</span><button class="quiet" id="closeLibrary" aria-label="Close library">✕</button></div><div class="library-row"><select id="sharedSets" aria-label="Shared Bingo library"><option value="">Loading library...</option></select></div><div class="library-row"><button class="primary" id="loadSharedSet" disabled>Load Library Set</button></div><p class="hint" id="sharedLibraryStatus" aria-live="polite">Connecting to the shared library...</p></aside></div>
 <main>
-<section id="setupScreen" class="screen active"><div class="panel"><div class="hero-title">Ready to play?</div><p class="lead">Upload pictures or choose a set from the Bingo Library.</p><div class="setup-actions"><label class="uploadlabel" id="uploadLabel" for="files">＋ Upload Images</label><input id="files" type="file" accept="image/*" multiple><button class="primary" id="start" disabled>Start Game</button><span class="setup-count" id="setupCount">0 pictures loaded</span></div><p class="hint">Click a picture to rename it. Use × to remove it.</p><div id="setupEmpty" class="empty"><div class="emoji">🖼️</div><h2>No pictures loaded</h2></div><div id="setupGrid" class="setup-grid"></div><div class="setup-actions" style="margin-bottom:0"><button class="quiet" id="resetSetup">Reset Picks</button><button class="danger" id="clear">Clear All Pictures</button></div></div></div></section>
+<section id="setupScreen" class="screen active"><div class="panel"><div class="hero-title">Ready to play?</div><p class="lead">Upload pictures or choose a set from the Bingo Library.</p><div class="setup-actions"><label class="uploadlabel" id="uploadLabel" for="files">＋ Upload Images</label><input id="files" type="file" accept="image/*" multiple><button class="primary" id="start" disabled>Start Game</button><span class="setup-count" id="setupCount">0 pictures loaded</span></div><p class="hint">Click a picture to rename it. Use × to remove it.</p><div id="setupEmpty" class="empty"><div class="emoji">🖼️</div><h2>No pictures loaded</h2></div><details class="sound-lab"><summary>Preview sound effects</summary><div class="sound-options"><button class="secondary" data-sound="show">🎤 Game Show</button><button class="secondary" data-sound="arcade">👾 Arcade</button><button class="secondary" data-sound="celebration">🎉 Celebration</button><button class="secondary" data-sound="cartoon">🤪 Silly</button></div></details><div id="setupGrid" class="setup-grid"></div><div class="setup-actions" style="margin-bottom:0"><button class="quiet" id="resetSetup">Reset Picks</button><button class="danger" id="clear">Clear All Pictures</button></div></div></div></section>
 <section id="gameScreen" class="screen"><div class="game-top"><div class="game-heading"><h2>Bingo Board</h2></div><div class="toolbar"><button class="secondary" id="backSetup">⚙ Setup</button><button class="secondary" id="resetGame">Reset Picks</button><button class="secondary" id="fullscreen" title="Enter full screen">⛶ Full Screen</button><button class="pick" id="pick">🎲 Draw Next</button></div></div><div id="gameEmpty" class="empty" style="display:none"><div class="emoji">🖼️</div><h2>No pictures loaded</h2><p>Go back to setup and add pictures.</p></div><div id="grid" class="grid"></div><div id="status" aria-live="polite">Load pictures to begin.</div></section>
 </main>
 <section id="reveal" role="dialog" aria-modal="true" aria-label="Selected picture"><div class="spotlight"></div><div class="winner-label">✨ Selected! ✨</div><img id="bigimage" alt=""><div id="winner"></div><div class="reveal-sub" id="revealSub">Marked off the board.</div><div class="actions"><button class="secondary" id="back">Back to Selection</button><button class="pick" id="next">Draw Next 🎲</button></div></section>
@@ -129,6 +129,32 @@ function winnerSound(){
   bell(1567.98,.58,.62,.045);
  }catch(e){}
 }
+
+function previewSound(style){
+ const ctx=getAudio();if(!ctx)return;
+ const b=document.querySelector('[data-sound="'+style+'"]');
+ document.querySelectorAll('[data-sound]').forEach(x=>x.classList.remove('playing'));
+ if(b){b.classList.add('playing');setTimeout(()=>b.classList.remove('playing'),2400)}
+ const note=(f,t,d=.18,w='sine',v=.07,slide=0)=>tone(f,d,w,v,slide,t);
+ if(style==='show'){
+  note(330,0,.16,'triangle',.055,110);note(440,.22,.16,'triangle',.06,140);
+  note(587,.44,.18,'triangle',.065,180);note(784,.68,.2,'triangle',.07,220);
+  note(523,1.02,.9,'sine',.095);note(659,1.02,.9,'sine',.085);note(784,1.02,.9,'sine',.085);note(1047,1.02,.8,'sine',.06);
+ }else if(style==='arcade'){
+  [523,659,784,1047,784,1047,1319].forEach((f,i)=>note(f,i*.13,.12,'square',.035));
+  note(262,1.02,.55,'triangle',.09,-90);note(523,1.02,.5,'square',.035);
+  note(659,1.16,.42,'square',.035);note(784,1.3,.65,'square',.035);
+ }else if(style==='celebration'){
+  note(659,0,.32,'sine',.095);note(784,.18,.35,'sine',.095);note(988,.36,.45,'sine',.1);
+  note(523,.65,1.05,'sine',.09);note(659,.65,1.05,'sine',.085);note(784,.65,1.05,'sine',.09);note(1047,.65,.95,'sine',.075);
+ }else if(style==='cartoon'){
+  note(180,0,.52,'triangle',.11,520);note(700,.55,.12,'sine',.08,-420);
+  note(260,.78,.42,'triangle',.11,-180);note(130,1.22,.2,'square',.055,-65);
+  note(880,1.5,.12,'sine',.065);note(660,1.65,.14,'sine',.065);note(990,1.82,.34,'sine',.075);
+ }
+}
+document.querySelectorAll('[data-sound]').forEach(button=>button.addEventListener('click',()=>previewSound(button.dataset.sound)));
+
 function confetti(){for(let i=0;i<95;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=['#ffd34d','#36c5f0','#ff719a','#7ee787','#fff'][i%5];c.style.animationDelay=Math.random()*.55+'s';c.style.transform='rotate('+Math.random()*180+'deg)';reveal.appendChild(c);setTimeout(()=>c.remove(),3200)}}
 function pick(){
  const pool=left();if(!pool.length||busy)return;getAudio();busy=true;$("pick").disabled=true;$("status").textContent="Choosing...";$("status").classList.add("status-live");const total=32;let ticks=0,previous=-1;
