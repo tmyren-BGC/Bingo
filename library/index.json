@@ -2,65 +2,6 @@
   "version": 1,
   "sets": [
     {
-      "id": "christmas",
-      "name": "Christmas",
-      "description": "24 pictures.",
-      "images": [
-        {
-          "name": "North Pole",
-          "src": "sets/christmas/North Pole.png"
-        },
-        {
-          "name": "Nutcracker",
-          "src": "sets/christmas/Nutcracker.png"
-        },
-        {
-          "name": "Ornament",
-          "src": "sets/christmas/Ornament.png"
-        },
-        {
-          "name": "Present",
-          "src": "sets/christmas/Present.png"
-        },
-        {
-          "name": "Reindeer",
-          "src": "sets/christmas/Reindeer.png"
-        },
-        {
-          "name": "Santa",
-          "src": "sets/christmas/Santa.png"
-        },
-        {
-          "name": "Santa'S Sack",
-          "src": "sets/christmas/Santa's Sack.png"
-        },
-        {
-          "name": "Sleigh",
-          "src": "sets/christmas/Sleigh.png"
-        },
-        {
-          "name": "Snowflake",
-          "src": "sets/christmas/Snowflake.png"
-        },
-        {
-          "name": "Snowglobe",
-          "src": "sets/christmas/Snowglobe.png"
-        },
-        {
-          "name": "Stocking",
-          "src": "sets/christmas/Stocking.png"
-        },
-        {
-          "name": "Sweater",
-          "src": "sets/christmas/Sweater.png"
-        },
-        {
-          "name": "Wreath",
-          "src": "sets/christmas/Wreath.png"
-        }
-      ]
-    },
-    {
       "id": "halloween",
       "name": "Halloween",
       "description": "16 pictures.",
