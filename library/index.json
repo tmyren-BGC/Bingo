@@ -1,5 +1,108 @@
 {
   "version": 1,
-  "sets": [],
-  "instructions": "Add each Bingo set as an object with id, name, optional description, and images. Each image needs a name and src. Image paths are relative to this library folder, for example sets/animals/cat.jpg."
+  "sets": [
+    {
+      "id": "christmas-bingo",
+      "name": "Christmas Bingo",
+      "description": "24 Christmas and winter themed pictures.",
+      "images": [
+        {
+          "name": "Bells",
+          "src": "sets/christmas-bingo/Bells.png"
+        },
+        {
+          "name": "Candy Cane",
+          "src": "sets/christmas-bingo/Candy Cane.png"
+        },
+        {
+          "name": "Christmas Lights",
+          "src": "sets/christmas-bingo/Christmas Lights.png"
+        },
+        {
+          "name": "Christmas Tree",
+          "src": "sets/christmas-bingo/Christmas Tree.png"
+        },
+        {
+          "name": "Elf",
+          "src": "sets/christmas-bingo/Elf.png"
+        },
+        {
+          "name": "Fireplace",
+          "src": "sets/christmas-bingo/Fireplace.png"
+        },
+        {
+          "name": "Gingerbread House",
+          "src": "sets/christmas-bingo/Gingerbread House.png"
+        },
+        {
+          "name": "Gingerbread Man",
+          "src": "sets/christmas-bingo/Gingerbread Man.png"
+        },
+        {
+          "name": "Hot Chocolate",
+          "src": "sets/christmas-bingo/Hot Chocolate.png"
+        },
+        {
+          "name": "Mistletoe",
+          "src": "sets/christmas-bingo/Mistletoe.png"
+        },
+        {
+          "name": "Mittens",
+          "src": "sets/christmas-bingo/Mittens.png"
+        },
+        {
+          "name": "North Pole",
+          "src": "sets/christmas-bingo/North Pole.png"
+        },
+        {
+          "name": "Nutcracker",
+          "src": "sets/christmas-bingo/Nutcracker.png"
+        },
+        {
+          "name": "Ornament",
+          "src": "sets/christmas-bingo/Ornament.png"
+        },
+        {
+          "name": "Present",
+          "src": "sets/christmas-bingo/Present.png"
+        },
+        {
+          "name": "Reindeer",
+          "src": "sets/christmas-bingo/Reindeer.png"
+        },
+        {
+          "name": "Santa's Sack",
+          "src": "sets/christmas-bingo/Santa's Sack.png"
+        },
+        {
+          "name": "Santa",
+          "src": "sets/christmas-bingo/Santa.png"
+        },
+        {
+          "name": "Sleigh",
+          "src": "sets/christmas-bingo/Sleigh.png"
+        },
+        {
+          "name": "Snowflake",
+          "src": "sets/christmas-bingo/Snowflake.png"
+        },
+        {
+          "name": "Snowglobe",
+          "src": "sets/christmas-bingo/Snowglobe.png"
+        },
+        {
+          "name": "Stocking",
+          "src": "sets/christmas-bingo/Stocking.png"
+        },
+        {
+          "name": "Sweater",
+          "src": "sets/christmas-bingo/Sweater.png"
+        },
+        {
+          "name": "Wreath",
+          "src": "sets/christmas-bingo/Wreath.png"
+        }
+      ]
+    }
+  ]
 }
