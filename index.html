@@ -33,7 +33,8 @@ let sharedLibrarySets=[];
 async function refreshSharedLibrary(){
  const select=$("sharedSets"),button=$("loadSharedSet"),status=$("sharedLibraryStatus");
  try{
-  const response=await fetch(LIBRARY_INDEX_URL,{cache:"no-store"});
+  const indexUrl=new URL(LIBRARY_INDEX_URL);indexUrl.searchParams.set("v",Date.now().toString());
+  const response=await fetch(indexUrl.href,{cache:"no-store"});
   if(!response.ok)throw new Error("Library index request failed");
   const data=await response.json();
   sharedLibrarySets=Array.isArray(data.sets)?data.sets:[];
@@ -79,7 +80,6 @@ async function loadSharedLibrarySet(){
 }
 $("sharedSets").onchange=()=>{$("loadSharedSet").disabled=!$("sharedSets").value};
 $("loadSharedSet").onclick=loadSharedLibrarySet;
-refreshSharedLibrary();
 function left(){return items.filter(x=>!x.picked)}
 function switchScreen(name){$('setupScreen').classList.toggle('active',name==='setup');$('gameScreen').classList.toggle('active',name==='game');if(name==='game')renderGame();}
 function updateStats(){$('count').textContent=items.filter(x=>x.picked).length+' picked';$('remaining').textContent=left().length+' remaining';$('setupCount').textContent=items.length+' picture'+(items.length===1?'':'s')+' loaded';$('start').disabled=!items.length;$('uploadLabel').style.display=loadedFromLibrary?'none':'inline-flex';}
@@ -160,7 +160,7 @@ function pick(){
  step();
 }
 function closeReveal(){reveal.classList.remove('show','busy');reveal.style.display='none';renderGame();$('pick').focus()}
-function openLibrary(){const drawer=$('libraryDrawer');drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');$('closeLibrary').focus()}
+function openLibrary(){refreshSharedLibrary();const drawer=$('libraryDrawer');drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');$('closeLibrary').focus()}
 function closeLibrary(){const drawer=$('libraryDrawer');drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');$('openLibrary').focus()}
 $('openLibrary').onclick=openLibrary;$('closeLibrary').onclick=closeLibrary;
 $('libraryDrawer').addEventListener('click',e=>{if(e.target===$('libraryDrawer'))closeLibrary()});
