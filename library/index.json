@@ -2,105 +2,105 @@
   "version": 1,
   "sets": [
     {
-      "id": "christmas-bingo",
-      "name": "Christmas Bingo",
-      "description": "24 Christmas and winter themed pictures.",
+      "id": "christmas",
+      "name": "Christmas",
+      "description": "24 pictures.",
       "images": [
         {
           "name": "Bells",
-          "src": "sets/christmas-bingo/Bells.png"
+          "src": "sets/christmas/Bells.png"
         },
         {
           "name": "Candy Cane",
-          "src": "sets/christmas-bingo/Candy Cane.png"
+          "src": "sets/christmas/Candy Cane.png"
         },
         {
           "name": "Christmas Lights",
-          "src": "sets/christmas-bingo/Christmas Lights.png"
+          "src": "sets/christmas/Christmas Lights.png"
         },
         {
           "name": "Christmas Tree",
-          "src": "sets/christmas-bingo/Christmas Tree.png"
+          "src": "sets/christmas/Christmas Tree.png"
         },
         {
           "name": "Elf",
-          "src": "sets/christmas-bingo/Elf.png"
+          "src": "sets/christmas/Elf.png"
         },
         {
           "name": "Fireplace",
-          "src": "sets/christmas-bingo/Fireplace.png"
+          "src": "sets/christmas/Fireplace.png"
         },
         {
           "name": "Gingerbread House",
-          "src": "sets/christmas-bingo/Gingerbread House.png"
+          "src": "sets/christmas/Gingerbread House.png"
         },
         {
           "name": "Gingerbread Man",
-          "src": "sets/christmas-bingo/Gingerbread Man.png"
+          "src": "sets/christmas/Gingerbread Man.png"
         },
         {
           "name": "Hot Chocolate",
-          "src": "sets/christmas-bingo/Hot Chocolate.png"
+          "src": "sets/christmas/Hot Chocolate.png"
         },
         {
           "name": "Mistletoe",
-          "src": "sets/christmas-bingo/Mistletoe.png"
+          "src": "sets/christmas/Mistletoe.png"
         },
         {
           "name": "Mittens",
-          "src": "sets/christmas-bingo/Mittens.png"
+          "src": "sets/christmas/Mittens.png"
         },
         {
           "name": "North Pole",
-          "src": "sets/christmas-bingo/North Pole.png"
+          "src": "sets/christmas/North Pole.png"
         },
         {
           "name": "Nutcracker",
-          "src": "sets/christmas-bingo/Nutcracker.png"
+          "src": "sets/christmas/Nutcracker.png"
         },
         {
           "name": "Ornament",
-          "src": "sets/christmas-bingo/Ornament.png"
+          "src": "sets/christmas/Ornament.png"
         },
         {
           "name": "Present",
-          "src": "sets/christmas-bingo/Present.png"
+          "src": "sets/christmas/Present.png"
         },
         {
           "name": "Reindeer",
-          "src": "sets/christmas-bingo/Reindeer.png"
+          "src": "sets/christmas/Reindeer.png"
         },
         {
           "name": "Santa",
-          "src": "sets/christmas-bingo/Santa.png"
+          "src": "sets/christmas/Santa.png"
         },
         {
-          "name": "Santa's Sack",
-          "src": "sets/christmas-bingo/Santa's Sack.png"
+          "name": "Santa'S Sack",
+          "src": "sets/christmas/Santa's Sack.png"
         },
         {
           "name": "Sleigh",
-          "src": "sets/christmas-bingo/Sleigh.png"
+          "src": "sets/christmas/Sleigh.png"
         },
         {
           "name": "Snowflake",
-          "src": "sets/christmas-bingo/Snowflake.png"
+          "src": "sets/christmas/Snowflake.png"
         },
         {
           "name": "Snowglobe",
-          "src": "sets/christmas-bingo/Snowglobe.png"
+          "src": "sets/christmas/Snowglobe.png"
         },
         {
           "name": "Stocking",
-          "src": "sets/christmas-bingo/Stocking.png"
+          "src": "sets/christmas/Stocking.png"
         },
         {
           "name": "Sweater",
-          "src": "sets/christmas-bingo/Sweater.png"
+          "src": "sets/christmas/Sweater.png"
         },
         {
           "name": "Wreath",
-          "src": "sets/christmas-bingo/Wreath.png"
+          "src": "sets/christmas/Wreath.png"
         }
       ]
     },
