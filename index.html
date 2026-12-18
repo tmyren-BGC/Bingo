@@ -60,7 +60,7 @@ async function loadSharedLibrarySet(){
   for(const image of set.images){
    if(!image||!image.src)continue;
    message.textContent='Loading '+set.name+'... '+(completed+1)+' of '+total+' pictures';
-   const response=await fetch(new URL(image.src,LIBRARY_BASE_URL).href);
+   const imageUrl=new URL(image.src,LIBRARY_BASE_URL);imageUrl.searchParams.set("v",Date.now().toString());const response=await fetch(imageUrl.href,{cache:"no-store"});
    if(!response.ok)throw new Error("Could not load "+image.src);
    const blob=await response.blob();
    if(!blob.type.startsWith("image/"))throw new Error(image.src+" is not a supported image");
