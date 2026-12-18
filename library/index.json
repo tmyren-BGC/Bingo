@@ -7,10 +7,6 @@
       "description": "24 pictures.",
       "images": [
         {
-          "name": "Mittens",
-          "src": "sets/christmas/Mittens.png"
-        },
-        {
           "name": "North Pole",
           "src": "sets/christmas/North Pole.png"
         },
