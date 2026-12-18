@@ -1,11 +1,11 @@
 # Shared Bingo Library
 
-The Picture Bingo website reads the shared library from `library/index.json` in this repository. Anyone can load these sets from the website. The library is maintained in GitHub, so no separate database or backend is needed.
+The Picture Bingo website reads `library/index.json` from this repository. Anyone can load these shared sets from the website. No separate database or backend is needed.
 
-## Adding a set
+## Adding a new set
 
-1. Create a folder under `library/sets/`, using a short lowercase ID such as `animals`.
-2. Upload the images for that set into the folder.
+1. Create a folder under `library/sets/` using a short lowercase ID with hyphens, such as `spring-animals`.
+2. Upload the pictures into that folder. JPG, PNG, GIF, and WebP images are supported.
 3. Add an entry to the `sets` array in `library/index.json`.
 
 Example:
@@ -15,18 +15,18 @@ Example:
   "version": 1,
   "sets": [
     {
-      "id": "animals",
-      "name": "Animals",
-      "description": "Common animals",
+      "id": "spring-animals",
+      "name": "Spring Animals",
+      "description": "Animals commonly seen in spring",
       "images": [
-        { "name": "Cat", "src": "sets/animals/cat.jpg" },
-        { "name": "Dog", "src": "sets/animals/dog.jpg" }
+        { "name": "Rabbit", "src": "sets/spring-animals/rabbit.png" },
+        { "name": "Robin", "src": "sets/spring-animals/robin.jpg" }
       ]
     }
   ]
 }
 ```
 
-Image paths in `src` are relative to the `library` folder. Supported image formats include JPG, PNG, GIF, and WebP. Keep image names descriptive because they appear on the Bingo board.
+The `id` should match the folder name under `sets`. Each image needs a display `name` and a `src` path relative to this `library` folder. The display name is shown on the Bingo board. Keep filenames simple and descriptive.
 
-The website downloads the selected images when a set is loaded. Updates to the GitHub library become available after GitHub Pages and the browser cache refresh.
+The website reads the index and downloads the selected pictures when a set is loaded. Changes become available after GitHub Pages and the browser cache refresh.
