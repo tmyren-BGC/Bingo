@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at top,#172942 0%,#09111f 68%);color:var(--text);min-height:100vh}
 header{background:linear-gradient(100deg,#0d1b30,#173d66);padding:16px clamp(14px,4vw,42px);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 4px 22px #0005;border-bottom:1px solid #294765}
 h1{margin:0;font-size:clamp(24px,3.4vw,38px);font-weight:900;letter-spacing:-.8px}.sub{color:#b7d4f2;font-size:13px}.stats{text-align:right;font-weight:850}.stats small{display:block;color:#dbeeff;font-weight:500}
-.header-actions{display:flex;align-items:center;gap:16px}.library-toggle{background:#223750;color:#e2efff;border:1px solid #3b5878;padding:10px 14px}.library-drawer{position:fixed;inset:0;z-index:20;display:none;background:#020812b8}.library-drawer.open{display:block}.library-panel{position:absolute;right:0;top:0;bottom:0;width:min(420px,92vw);overflow:auto;background:#101d30;border-left:1px solid var(--border);padding:26px;box-shadow:-15px 0 45px #0006}.library-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.library-panel h2{margin:0;font-size:24px}.library-count{color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap}.library-panel .library-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:14px 0}.library-panel select{width:100%;background:#0b1727;color:var(--text);border:1px solid #3b5878;border-radius:10px;padding:12px;font:inherit}.library-panel #sharedLibraryStatus{min-height:36px}
+.header-actions{display:flex;align-items:center;gap:16px}.library-toggle{background:#223750;color:#e2efff;border:1px solid #3b5878;padding:10px 14px}.library-drawer{position:fixed;inset:0;z-index:20;display:none;background:#020812b8}.library-drawer.open{display:block}.library-panel{position:absolute;right:0;top:0;bottom:0;width:min(420px,92vw);overflow:auto;background:#101d30;border-left:1px solid var(--border);padding:26px;box-shadow:-15px 0 45px #0006}.library-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.library-panel h2{margin:0;font-size:24px}.library-count{color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap}.library-panel .library-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:14px 0}.library-panel select{width:100%;background:#0b1727;color:var(--text);border:1px solid #3b5878;border-radius:10px;padding:12px;font:inherit}.library-panel #sharedLibraryStatus{min-height:36px}.loading-indicator{display:inline-flex;align-items:center;gap:10px;color:#dcecff;font-weight:750}.loading-spinner{width:19px;height:19px;flex:0 0 19px;border:3px solid #49627e;border-top-color:var(--gold);border-radius:50%;animation:librarySpin .75s linear infinite}@keyframes librarySpin{to{transform:rotate(360deg)}}
 main{max-width:none;width:100%;margin:0 auto;padding:clamp(12px,1.4vw,22px)}.screen{display:none}.screen.active{display:block;animation:screenIn .35s ease both}@keyframes screenIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .panel{max-width:900px;margin:3vh auto;background:#111c2ed9;border:1px solid var(--border);border-radius:24px;padding:clamp(20px,4vw,42px);box-shadow:0 20px 60px #0003}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:900}.hero-title{font-size:clamp(30px,5vw,54px);line-height:1.05;margin:10px 0}.lead{color:var(--muted);line-height:1.6;max-width:650px}.setup-actions,.toolbar,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.setup-actions{margin:24px 0 16px}button,.uploadlabel{border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:800;cursor:pointer;transition:transform .15s,filter .15s,box-shadow .15s}button:hover,.uploadlabel:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 5px 14px #163c6540}button:active{transform:scale(.98)}button:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}.primary{background:var(--bright);color:white}.pick{background:var(--gold);color:#19334d;font-size:17px}.secondary,.uploadlabel{background:#223750;color:#e2efff;border:1px solid #3b5878}.danger{background:#48252b;color:#ffd9dc;border:1px solid #793c46}.quiet{background:transparent;color:var(--muted);border:1px solid #344b66}
 input[type=file]{display:none}.hint{font-size:13px;color:var(--muted);margin:10px 0}.setup-count{display:inline-flex;gap:8px;align-items:center;padding:9px 13px;border-radius:99px;background:#0b1727;border:1px solid var(--border);color:#dcecff;font-size:13px;font-weight:800}.setup-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:22px}.library{margin-top:30px;padding-top:24px;border-top:1px solid var(--border)}.library-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:10px 0}.library input,.library select{min-width:180px;flex:1;background:#0b1727;color:var(--text);border:1px solid #3b5878;border-radius:10px;padding:12px;font:inherit}.library select{max-width:100%}.library button{font-size:14px}.library #libraryStatus{min-height:18px}.setup-tile{position:relative;aspect-ratio:1;border:1px solid var(--border);border-radius:12px;background:var(--tile);overflow:hidden;padding:0}.setup-tile img{width:100%;height:100%;object-fit:contain;display:block}.setup-tile span{position:absolute;bottom:0;left:0;right:0;background:#091827df;padding:5px;font-size:11px;overflow-wrap:anywhere}.setup-tile .remove{position:absolute;right:5px;top:5px;background:#7e2936;color:white;border-radius:50%;width:27px;height:27px;padding:0;font-size:15px;line-height:27px}
@@ -48,24 +48,34 @@ async function refreshSharedLibrary(){
 async function loadSharedLibrarySet(){
  const set=sharedLibrarySets.find(entry=>entry.id===$("sharedSets").value);
  if(!set||!Array.isArray(set.images)||!set.images.length){$("sharedLibraryStatus").textContent="That library set does not contain any pictures yet.";return}
- const button=$("loadSharedSet"),status=$("sharedLibraryStatus");button.disabled=true;status.textContent='Loading "'+set.name+'"...';
+ const button=$("loadSharedSet"),select=$("sharedSets"),status=$("sharedLibraryStatus");
+ button.disabled=true;select.disabled=true;
+ status.innerHTML='<span class="loading-indicator"><span class="loading-spinner" role="img" aria-label="Loading"></span><span id="sharedLibraryMessage"></span></span>';
+ const message=$("sharedLibraryMessage");
+ message.textContent='Getting '+set.name+' ready...';
  const loaded=[];
  try{
+  const total=set.images.filter(image=>image&&image.src).length;
+  let completed=0;
   for(const image of set.images){
    if(!image||!image.src)continue;
+   message.textContent='Loading '+set.name+'... '+(completed+1)+' of '+total+' pictures';
    const response=await fetch(new URL(image.src,LIBRARY_BASE_URL).href);
    if(!response.ok)throw new Error("Could not load "+image.src);
    const blob=await response.blob();
    if(!blob.type.startsWith("image/"))throw new Error(image.src+" is not a supported image");
    loaded.push({id:++id,name:image.name||image.src.split("/").pop(),url:URL.createObjectURL(blob),picked:false});
+   completed++;
+   message.textContent='Loading '+set.name+'... '+completed+' of '+total+' pictures';
   }
   if(!loaded.length)throw new Error("This set has no valid images");
+  message.textContent='Almost ready! Opening your game...';
   items.forEach(item=>{if(item.url.startsWith("blob:"))URL.revokeObjectURL(item.url)});
   items=loaded;
   closeReveal();renderSetup();renderGame();
   closeLibrary();
  }catch(error){loaded.forEach(item=>URL.revokeObjectURL(item.url));console.error(error);status.textContent="Could not load this set. Check that its image paths are correct in GitHub."}
- finally{button.disabled=!sharedLibrarySets.length}
+ finally{select.disabled=false;button.disabled=!select.value}
 }
 $("sharedSets").onchange=()=>{$("loadSharedSet").disabled=!$("sharedSets").value};
 $("loadSharedSet").onclick=loadSharedLibrarySet;
