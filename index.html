@@ -94,8 +94,40 @@ function tone(freq,duration,type='sine',volume=.04,slide=0,when=0){try{const ctx
 function suspenseTick(step,total){const p=step/total;tone(210+p*520,.11,'triangle',.022+p*.018,70+p*130);if(step%4===0)tone(90+p*80,.13,'sine',.045,0,.025)}
 function playFanfareNote(freq,when,duration,volume){try{const ctx=getAudio();if(!ctx)return;const now=ctx.currentTime+when;for(const [wave,level,detune] of [['sawtooth',.62,0],['triangle',.42,4]]){const osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();osc.type=wave;osc.frequency.setValueAtTime(freq,now);osc.detune.value=detune;filter.type='lowpass';filter.frequency.setValueAtTime(2400,now);filter.frequency.exponentialRampToValueAtTime(1100,now+duration);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume*level,now+.035);gain.gain.setValueAtTime(volume*level,now+duration*.65);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.03)}}catch(e){}}
 function winnerSound(){
- // A clean, upbeat four note chime with a soft sparkle at the end.
- try{const ctx=getAudio();if(!ctx)return;const notes=[{f:523.25,t:0,d:.22,v:.075},{f:659.25,t:.13,d:.24,v:.07},{f:783.99,t:.26,d:.28,v:.075},{f:1046.5,t:.43,d:.48,v:.085}];notes.forEach(note=>{const now=ctx.currentTime+note.t,osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();osc.type="sine";osc.frequency.setValueAtTime(note.f,now);filter.type="lowpass";filter.frequency.setValueAtTime(3200,now);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(note.v,now+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+note.d);osc.connect(filter);filter.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+note.d+.02)});const sparkle=ctx.createOscillator(),sg=ctx.createGain();sparkle.type="sine";sparkle.frequency.setValueAtTime(1567.98,ctx.currentTime+.52);sg.gain.setValueAtTime(.0001,ctx.currentTime+.52);sg.gain.exponentialRampToValueAtTime(.035,ctx.currentTime+.55);sg.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.78);sparkle.connect(sg);sg.connect(ctx.destination);sparkle.start(ctx.currentTime+.52);sparkle.stop(ctx.currentTime+.8)}catch(e){}
+ // A brighter, fuller victory chime with a strong finish.
+ try{
+  const ctx=getAudio();if(!ctx)return;
+  const start=ctx.currentTime+.015;
+  function bell(freq,when,duration,volume){
+   const now=start+when;
+   [[1,1],[2,.34],[3,.13]].forEach(([partial,level])=>{
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type="sine";osc.frequency.setValueAtTime(freq*partial,now);
+    gain.gain.setValueAtTime(.0001,now);
+    gain.gain.exponentialRampToValueAtTime(volume*level,now+.012);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+duration*(partial===1?1:.58));
+    osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.025);
+   });
+  }
+  function punch(freq,when,duration,volume){
+   const now=start+when,osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type="triangle";osc.frequency.setValueAtTime(freq,now);
+   osc.frequency.exponentialRampToValueAtTime(freq*.58,now+duration);
+   gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume,now+.012);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+   osc.connect(gain);gain.connect(ctx.destination);osc.start(now);osc.stop(now+duration+.02);
+  }
+  // A quick ascending flourish, followed by a full major chord.
+  bell(659.25,0,.34,.105);
+  bell(783.99,.14,.38,.105);
+  bell(987.77,.28,.42,.11);
+  punch(130.81,.39,.34,.075);
+  bell(523.25,.43,.9,.12);
+  bell(659.25,.43,.9,.105);
+  bell(783.99,.43,.9,.11);
+  bell(1046.5,.43,1.05,.095);
+  bell(1567.98,.58,.62,.045);
+ }catch(e){}
 }
 function confetti(){for(let i=0;i<95;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'%';c.style.background=['#ffd34d','#36c5f0','#ff719a','#7ee787','#fff'][i%5];c.style.animationDelay=Math.random()*.55+'s';c.style.transform='rotate('+Math.random()*180+'deg)';reveal.appendChild(c);setTimeout(()=>c.remove(),3200)}}
 function pick(){
