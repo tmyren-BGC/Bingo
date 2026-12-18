@@ -4,15 +4,14 @@ The Picture Bingo website reads `library/index.json` from this repository. The i
 
 ## Adding a new Bingo set
 
-1. Open the `library/sets` folder in GitHub.
-2. Choose **Add file**, then **Create new file**.
-3. In the filename box, enter a folder name followed by a slash and a filename, for example `spring-animals/placeholder.txt`. GitHub creates the folder when you commit the file. You can delete the placeholder afterward, or use the folder upload option if available.
-4. Upload or add all the pictures inside that folder. You can also use GitHub's upload files page and drag in the image files.
-5. Commit the changes to the `main` branch.
+1. Open the `library/sets/` folder in GitHub.
+2. Create a folder for your new set. Use a short name with lowercase letters and hyphens, such as `spring-animals`.
+3. Upload the pictures into that folder. If GitHub's upload page accepts folder drag and drop in your browser, you can upload the whole folder at once. Otherwise, create the folder with **Add file > Create new file**, using a path such as `spring-animals/README.md`, commit it, then open that folder and use **Add file > Upload files** to upload the pictures.
+4. Commit the upload to the `main` branch.
 
-Use a short folder name with lowercase letters and hyphens, such as `spring-animals`. The folder name becomes the set name shown on the website. Image filenames become the picture labels. Supported formats are PNG, JPG, JPEG, GIF, WebP, and AVIF.
+The folder name becomes the set name shown on the website. For example, `spring-animals` appears as **Spring Animals**. Image filenames become the picture labels, so use clear filenames such as `baby-rabbit.png` or `red-fox.jpg`.
 
-The GitHub Action automatically rebuilds `library/index.json` after the upload. Once that action finishes and GitHub Pages updates, refresh the Bingo website and the new set will appear in the Bingo Library sidebar.
+Supported formats are PNG, JPG, JPEG, GIF, WebP, and AVIF. The GitHub Action automatically rebuilds `library/index.json` after images are added, changed, or removed. Once the action finishes, refresh the Bingo website and the new set will appear in the Bingo Library sidebar.
 
 ## Existing sets
 
